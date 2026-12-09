@@ -3,9 +3,10 @@
 # Read-only. Refreshes its own private threat-catalog copy first, then scans
 # the WHOLE home folder EXCEPT a deny-list of heavy, dependency-free trees
 # (Photos library, caches, app containers, Xcode build data, trash). Reports
-# to the WhatsApp group "Moritz und Ted" ONLY if a match is found or the scan
-# itself failed (Suite rule 0e: no Mac notifications, WhatsApp is the only
-# push channel). If WhatsApp is unreachable, that is written to last-run.log.
+# to Moritz' daily digest mail (melden.py --wichtig) ONLY if a match is found
+# or the scan itself failed (Suite rule 0e: the digest is the only report
+# channel, no WhatsApp, no Mac notifications). If melden.py fails, that is
+# written to last-run.log.
 # Triggered by the LaunchAgent claude.macbook.bumblebee.daily.
 
 set -uo pipefail
@@ -21,13 +22,13 @@ TS="$(date +%Y%m%d-%H%M%S)"
 OUT="$RES/findings-$TS.ndjson"
 DIAG="$RES/diag-$TS.ndjson"
 LASTLOG="$RES/last-run.log"
-WA="${BUMBLEBEE_WA:-$HOME/assistant_dataflow/scripts/wa}"
+MELDEN="${BUMBLEBEE_MELDEN:-$HOME/vibe-suite/agenten-umgebung/meldungen/melden.py}"
 
-# Push a message to the WhatsApp group "Moritz und Ted". Never falls back to
-# another channel; a failed delivery is recorded in last-run.log instead.
+# File a report for the daily digest mail. Never falls back to another
+# channel; a failed hand-over is recorded in last-run.log instead.
 melden() {
-  if ! /usr/bin/python3 "$WA" send "Moritz und Ted" "$1" --ja >/dev/null 2>&1; then
-    echo "$(date '+%Y-%m-%d %H:%M:%S')  WHATSAPP-ZUSTELLUNG-FEHLGESCHLAGEN  text=$1" >> "$LASTLOG"
+  if ! /usr/bin/python3 "$MELDEN" --absender "Bumblebee (MacBook)" --wichtig "$1" >/dev/null 2>&1; then
+    echo "$(date '+%Y-%m-%d %H:%M:%S')  MELDUNG-FEHLGESCHLAGEN  text=$1" >> "$LASTLOG"
   fi
 }
 

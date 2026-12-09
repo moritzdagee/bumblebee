@@ -1,3 +1,12 @@
+## 2026-12-09 Tages-Scan meldet ueber die Sammel-Mail statt WhatsApp
+
+- Anlass: Analyse der MacBook-Hintergrunddienste (09.12.2026). `automation/bumblebee-scan` schickte Treffer
+  und Abbrueche an die WhatsApp-Gruppe "Moritz und Ted"; Regel 0e erlaubt fuer Meldungen nur die Sammel-Mail.
+- Aenderung: `melden()` ruft `~/vibe-suite/agenten-umgebung/meldungen/melden.py --absender "Bumblebee (MacBook)"
+  --wichtig` auf (Override `BUMBLEBEE_MELDEN` statt `BUMBLEBEE_WA`), Fehlschlag steht als
+  `MELDUNG-FEHLGESCHLAGEN` in last-run.log. Test `automation/bumblebee_scan_test.go` angepasst, gruen.
+- Live: LaunchAgent `claude.macbook.bumblebee.daily` ruft das Skript im Hauptordner auf, wirkt nach `git pull`.
+
 ## 2026-11-11 go.mod auf go 1.27.4: govulncheck GO-2026-6859 (net/http) beheben (#21)
 
 - Anlass: Tageslauf tests-taeglich-mini vom 11.11.2026 meldete bumblebee rot.

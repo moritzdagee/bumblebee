@@ -1,7 +1,7 @@
 // Tests for the fork's own daily scan script automation/bumblebee-scan.
 //
 // The script runs with a fake scanner (a small shell script that prints
-// canned NDJSON), a fake WhatsApp sender that only records its arguments,
+// canned NDJSON), a fake melden.py that only records its arguments,
 // and temporary folders for HOME, results and the catalog clone. Nothing
 // here scans the real home folder, sends a message or touches the network:
 // the catalog "origin" is a local git repository reached via file://.
@@ -54,7 +54,7 @@ echo "diag line" >&2
 exit "${FAKE_BB_RC:-0}"
 `
 
-// fakeWA stands in for assistant_dataflow/scripts/wa (run via /usr/bin/python3).
+// fakeWA stands in for vibe-suite melden.py (run via /usr/bin/python3).
 const fakeWA = `import os, sys
 with open(os.environ["FAKE_WA_LOG"], "a") as f:
     f.write("\t".join(sys.argv[1:]) + "\n")
@@ -122,7 +122,7 @@ func newEnv(t *testing.T) *env {
 		"PATH=" + os.Getenv("PATH"),
 		"GIT_CONFIG_GLOBAL=/dev/null", "GIT_CONFIG_NOSYSTEM=1",
 		"BUMBLEBEE_BIN=" + bb,
-		"BUMBLEBEE_WA=" + wa,
+		"BUMBLEBEE_MELDEN=" + wa,
 		"BUMBLEBEE_RESULTS=" + e.results,
 		"BUMBLEBEE_CATALOGS=" + e.catalog,
 		"FAKE_WA_LOG=" + e.waLog,
@@ -222,7 +222,7 @@ func TestFindingsAreCountedAndReported(t *testing.T) {
 		t.Errorf("expected findings=2 in log:\n%s", log)
 	}
 	wa := read(t, e.waLog)
-	if !strings.Contains(wa, "send\tMoritz und Ted\t") || !strings.Contains(wa, "2 Treffer") {
+	if !strings.Contains(wa, "--absender\tBumblebee (MacBook)\t--wichtig\t") || !strings.Contains(wa, "2 Treffer") {
 		t.Errorf("expected a report with 2 Treffer, got %q", wa)
 	}
 }
@@ -250,7 +250,7 @@ func TestFailedDeliveryIsRecordedNotRerouted(t *testing.T) {
 	e := newEnv(t)
 	e.run("FAKE_BB_OUT="+finding+`\n`+summary+`\n`, "FAKE_WA_RC=1")
 	log := read(t, filepath.Join(e.results, "last-run.log"))
-	if !strings.Contains(log, "WHATSAPP-ZUSTELLUNG-FEHLGESCHLAGEN") || !strings.Contains(log, "1 Treffer") {
+	if !strings.Contains(log, "MELDUNG-FEHLGESCHLAGEN") || !strings.Contains(log, "1 Treffer") {
 		t.Errorf("failed delivery not recorded:\n%s", log)
 	}
 }
