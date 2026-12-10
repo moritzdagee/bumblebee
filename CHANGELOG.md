@@ -1,3 +1,11 @@
+## 2026-12-10 shellcheck und go vet lokal statt auf GitHub
+
+- Anlass: DoD-Pruefung nach dem Abschalten der GitHub-Testlaeufe (#23). Der archivierte Lauf
+  `tests.yml` pruefte `automation/` mit shellcheck, `ci.yml` lief `go vet`; lokal fehlte beides.
+- Neu: `automation/shellcheck_test.go` prueft `bumblebee-scan` mit `shellcheck --shell=bash` und
+  belegt, dass ein kaputtes Skript auffaellt. Ohne installiertes shellcheck (Mac Mini) wird der
+  Test uebersprungen. `go vet ./...` laeuft ab jetzt im Tageslauf (vibe-suite testbefehle.json).
+
 ## 2026-12-10 GitHub-Testlaeufe abgeschaltet
 
 - Anlass: Fehlermeldung "Run failed: ci, Attempt #4" vom 09.12.2026. Der macOS-Job von `ci.yml`
