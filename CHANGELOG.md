@@ -1,3 +1,16 @@
+## 2026-12-10 GitHub-Testlaeufe abgeschaltet
+
+- Anlass: Fehlermeldung "Run failed: ci, Attempt #4" vom 09.12.2026. Der macOS-Job von `ci.yml`
+  bekam viermal keinen Runner (GitHub-Kapazitaet) und brach nach 15 Minuten ab, Code war gruen
+  (Linux und govulncheck erfolgreich). Moritz will keine GitHub-Testlaeufe; der Fork ist oeffentlich
+  und fiel deshalb nicht unter die Abschaltung fuer private Projekte.
+- Befehl (10.12.2026 07:10 -03:00, MacBook):
+  `gh api -X PUT repos/moritzdagee/bumblebee/actions/permissions -F enabled=false`.
+  Restore: dasselbe mit `enabled=true`.
+- Workflow-Dateien `ci.yml`, `release.yml`, `tests.yml` nach `archive/2026-12-10_github-tests-aus/`
+  verschoben (Restore-Anleitung dort), README-Abschnitt "Automatische Tests" angepasst.
+- Tests: lokal `go test ./...` und taeglich ueber `vibe-suite/routinen/tests-taeglich`.
+
 ## 2026-12-09 Tages-Scan meldet ueber die Sammel-Mail statt WhatsApp
 
 - Anlass: Analyse der MacBook-Hintergrunddienste (09.12.2026). `automation/bumblebee-scan` schickte Treffer
