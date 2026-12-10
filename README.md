@@ -293,15 +293,10 @@ Apache License 2.0. See [LICENSE](LICENSE).
 
 ## Automatische Tests (moritzdagee-Fork)
 
-Jeder Vorschlag (Pull Request) an diesen Fork startet den Lauf
-`.github/workflows/tests.yml`: `go vet ./...`, `go test ./...` und `shellcheck`
-fuer die eigenen Skripte unter `automation/`. Reine Doku-Aenderungen (`*.md`,
-`docs/`, `archive/`) loesen keinen Lauf aus. Daneben laeuft weiterhin
-`ci.yml` aus dem Originalprojekt (Linux und macOS, gofmt, Race-Test,
-Selbsttest, govulncheck). Gemerged wird erst, wenn beide gruen sind.
-
-Lokal (GitHub-Testlaeufe sind in Moritz' privaten Projekten seit 25.09.2026
-abgeschaltet, Tests laufen deshalb vor dem Zusammenfuehren auf dem Mac):
+GitHub-Testlaeufe sind in diesem Fork seit 10.12.2026 abgeschaltet (wie in
+allen Projekten von Moritz, Ausnahme nur goose). Die frueheren Workflow-Dateien
+liegen unter `archive/2026-12-10_github-tests-aus/`. Getestet wird lokal vor
+dem Zusammenfuehren und taeglich ueber `tests-taeglich` (vibe-suite):
 
 ```sh
 cd ~/bumblebee
