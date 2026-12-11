@@ -1,3 +1,10 @@
+## 2026-12-11 Go-Werkzeug 1.27.5 (Sicherheitsfixes)
+
+- Anlass: tests-taeglich 11.12.2026, govulncheck rot: GO-2026-7052, GO-2026-7051, GO-2026-7049
+  (net/http) und GO-2026-7038 (encoding/json) in der Standardbibliothek von go1.27.4, behoben in
+  go1.27.5. `go.mod`: `toolchain go1.27.5` (#25). Der Tageslauf setzt GOTOOLCHAIN=auto und laedt
+  die Version selbst, auf MacBook und Mac Mini. Danach govulncheck: keine Funde.
+
 ## 2026-12-10 shellcheck und go vet lokal statt auf GitHub
 
 - Anlass: DoD-Pruefung nach dem Abschalten der GitHub-Testlaeufe (#23). Der archivierte Lauf
